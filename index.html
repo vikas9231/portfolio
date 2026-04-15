@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikash | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card: #1e293b;
+  --accent: #38bdf8;
+}
+
+.light {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* NAVBAR */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+header h2 {
+  color: var(--accent);
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: 50px;
+}
+
+.typing {
+  font-size: 22px;
+  margin-top: 10px;
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-block;
+  margin: 20px 10px 0;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* SECTION */
+section {
+  padding: 70px 60px;
+}
+
+h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+/* CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* CONTACT */
+.contact a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--card);
+}
+
+/* TOGGLE */
+.toggle {
+  cursor: pointer;
+  border: 1px solid var(--text);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Vikash</h2>
+  <div>
+    <span class="toggle" onclick="toggleTheme()">🌙</span>
+    <nav style="display:inline;">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Hi, I'm Vikash 👋</h1>
+  <div class="typing" id="typing"></div>
+
+  <a href="vikash_resume.pdf" download class="btn">Download Resume</a>
+  <a href="https://www.linkedin.com/in/vikash-23a28332b/" target="_blank" class="btn">LinkedIn</a>
+  <a href="https://github.com/vikas9231" target="_blank" class="btn">GitHub</a>
+</section>
+
+<section id="about">
+  <h3>About Me</h3>
+  <p>
+    I am a B.Tech CSE (AIML) student with strong expertise in Data Structures, Machine Learning,
+    and Web Development. I have solved 150+ DSA problems and built real-world ML projects.
+  </p>
+</section>
+
+<section id="skills">
+  <h3>Skills</h3>
+  <div class="grid">
+    <div class="card">C, C++, Python, JavaScript</div>
+    <div class="card">DSA, DBMS, OS, SQL</div>
+    <div class="card">HTML, CSS, JavaScript</div>
+    <div class="card">NumPy, Pandas, NLP</div>
+    <div class="card">Git, GitHub, VS Code</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h3>Projects</h3>
+
+  <div class="grid">
+
+    <div class="card">
+      <h4>Smart CCTV Motion Detection</h4>
+      <p>Built using OpenCV and Deep Learning with ~95% accuracy.</p>
+      <a href="https://github.com/vikas9231" target="_blank" class="btn">GitHub</a>
+      <a href="#" class="btn">Live Demo</a>
+    </div>
+
+    <div class="card">
+      <h4>Fake News Detection</h4>
+      <p>ML + NLP project achieving ~90% accuracy with real-time web app.</p>
+      <a href="https://github.com/vikas9231" target="_blank" class="btn">GitHub</a>
+      <a href="#" class="btn">Live Demo</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h3>Contact</h3>
+  <p>📞 9760029231</p>
+  <p>📧 smumv2009@gmail.com</p>
+  <p><a href="https://github.com/vikas9231" target="_blank">GitHub</a></p>
+  <p><a href="https://www.linkedin.com/in/vikash-23a28332b/" target="_blank">LinkedIn</a></p>
+</section>
+
+<footer>
+  <p>© 2026 Vikash | All Rights Reserved</p>
+</footer>
+
+<script>
+// Typing Effect
+const roles = ["Software Developer", "ML Enthusiast", "Problem Solver"];
+let i=0, j=0, current="", isDeleting=false;
+
+function type(){
+  current = roles[i];
+
+  if(!isDeleting){
+    document.getElementById("typing").innerHTML = current.substring(0,j++);
+    if(j>current.length){
+      isDeleting=true;
+      setTimeout(type,1000);
+      return;
+    }
+  } else {
+    document.getElementById("typing").innerHTML = current.substring(0,j--);
+    if(j==0){
+      isDeleting=false;
+      i=(i+1)%roles.length;
+    }
+  }
+  setTimeout(type,isDeleting?50:100);
+}
+type();
+
+// Theme Toggle
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
